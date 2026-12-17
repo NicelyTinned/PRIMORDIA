@@ -1,18 +1,18 @@
 [package]
-name = "tiny-engine"
+name = "primordia"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 description = "A small, fast 2D game engine scripted in Luau"
 
 [lib]
-name = "tiny_engine"
+name = "primordia"
 crate-type = ["cdylib", "rlib"]
 
 # Desktop runner (dev loop, headless tests, benchmarks, screenshots).
 # Not part of the APK: CI builds with `cargo apk2 build --lib`.
 [[bin]]
-name = "tiny-engine"
+name = "primordia"
 path = "src/main.rs"
 
 [dependencies]
@@ -54,14 +54,14 @@ codegen-units = 1
 # Android packaging (cargo-apk2)
 # ---------------------------------------------------------------------------
 [package.metadata.android]
-package = "com.example.tinyengine"
-apk_name = "tiny-engine"
+package = "com.nicelytinned.primordia"
+apk_name = "primordia"
 build_targets = ["aarch64-linux-android", "armv7-linux-androideabi"]
 # Luau is C++; its runtime (libc++_shared.so) must ship inside the APK.
 include_cplusplus_shared = true
 
 [package.metadata.android.application]
-label = "Tiny Engine"
+label = "PRIMORDIA"
 theme = "@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"
 
 [[package.metadata.android.application.activity]]
