@@ -69,8 +69,8 @@ jobs:
           apk=$(ls target/release/apk/*.apk | head -n1)
           unzip -l "$apk" | grep -E "lib/" || true
           for abi in arm64-v8a armeabi-v7a; do
-            unzip -l "$apk" | grep -q "lib/$abi/libtiny_engine.so" \
-              || { echo "::error::lib/$abi/libtiny_engine.so missing from APK"; exit 1; }
+            unzip -l "$apk" | grep -q "lib/$abi/libprimordia.so" \
+              || { echo "::error::lib/$abi/libprimordia.so missing from APK"; exit 1; }
             unzip -l "$apk" | grep -q "lib/$abi/libc++_shared.so" \
               || { echo "::error::lib/$abi/libc++_shared.so missing (needed by Luau); check include_cplusplus_shared"; exit 1; }
           done
